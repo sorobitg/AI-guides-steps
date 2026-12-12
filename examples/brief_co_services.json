@@ -1,0 +1,14 @@
+{
+  "_note": "Fictional example client for testing. Not a real company.",
+  "client_id": "co-logistica-demo",
+  "company": "Logística Andina (demo)",
+  "country": "CO",
+  "industry": "Last-mile logistics for e-commerce",
+  "language": "Spanish",
+  "employees": 140,
+  "situation": "Fast growth in Bogotá and Medellín. Customer data (names, addresses, phones) flows through WhatsApp and spreadsheets. Drivers are a mix of employees and independent contractors. Founder wants to raise a debt facility next year.",
+  "financials_monthly": {"revenue": 1450000000, "cogs": 1120000000, "opex": 390000000, "cash_on_hand": 980000000, "currency": "COP"},
+  "goals": ["Be lender-ready in 9 months", "Reduce failed deliveries", "Professionalize customer data handling"],
+  "constraints": ["Founder is CEO and head of sales", "No in-house IT"],
+  "deliverables_requested": ["internal executive brief"]
+}

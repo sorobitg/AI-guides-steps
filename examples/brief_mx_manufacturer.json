@@ -1,0 +1,14 @@
+{
+  "_note": "Fictional example client for testing. Not a real company.",
+  "client_id": "mx-empaques-demo",
+  "company": "Empaques del Bajío (demo)",
+  "country": "MX",
+  "industry": "Corrugated packaging manufacturing, B2B",
+  "language": "Spanish",
+  "employees": 85,
+  "situation": "Family-owned, second generation. Sales grew but cash is always tight. Largest customer (an exporter) asks for ISO 9001 and a supplier data-protection questionnaire within 6 months. Owner approves every purchase personally. Quotes are built in Excel and take 3 days.",
+  "financials_monthly": {"revenue": 6200000, "cogs": 4650000, "opex": 1700000, "cash_on_hand": 2900000, "currency": "MXN"},
+  "goals": ["Keep the anchor customer", "Stop the cash squeeze", "Cut quote turnaround to same day"],
+  "constraints": ["No budget for a full-time CFO", "Plant manager is the only person who knows the costing logic"],
+  "deliverables_requested": ["internal executive brief", "client-ready executive brief", "3-option engagement proposal"]
+}

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LatAm fractional agency playbook</title>
+<meta name="claude:search" content="A playbook for building an AI-assisted fractional executive agency that serves small and mid-sized companies in Latin America. It includes a capacity and margin calculator, a systems map, an agent roster with copyable prompts, a four-tier human approval model, a 90-day launch plan and a legal risk checklist. Styled like a planning office report with ruled tables on stone and brick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#ece8e2);--mute:light-dark(#55504a,#b3aca3);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cfc9c1,#3a3531);--brick:light-dark(#c8371e,#ef6a4f);--soft:light-dark(#f4f1ec,#1d1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 16px;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:800;margin:0 0 10px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{max-width:68ch;margin:0 0 12px}
+a{color:var(--brick)}
+.lede{font-size:18px;color:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+nav.top{display:flex;gap:6px 18px;flex-wrap:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg);white-space:nowrap}
+nav.top a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:8px 0}
+nav.top a:hover,nav.top a:focus-visible{color:var(--brick)}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.verdict{border-left:4px solid var(--brick);padding:4px 0 4px 14px;margin:18px 0}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:clamp(16px,2.4vw,28px)}
+.calc h2{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 16px;align-items:end}
+label{display:block;font-size:14px;color:var(--mute)}
+input[type=number],select{width:100%;font:inherit;font-size:16px;padding:9px 10px;min-height:44px;border:1px solid var(--rule);background:var(--soft);color:var(--ink);border-radius:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.on,button:hover{background:var(--ink);color:var(--bg)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.bars{margin-top:18px;display:grid;gap:14px}
+.bar h4{margin:0 0 6px;font-size:14px;font-weight:500;color:var(--mute)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:8px;margin:4px 0}
+.row span{font-size:14px}
+.track{background:var(--soft);height:30px;position:relative}
+.fill{height:100%;background:var(--rule);display:flex;align-items:center;padding:0 8px;font-weight:700;font-size:14px;white-space:nowrap;transition:width .3s}
+.fill.ai{background:var(--brick);color:#fff}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:18px}
+.kpis div{background:var(--panel);padding:12px}
+.kpis b{display:block;font-size:26px;line-height:1.1}
+.kpis .hot b{color:var(--brick)}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--mute);font-weight:700}
+td b{font-weight:700}
+.tier{display:inline-block;font-weight:800;color:var(--brick);min-width:2.2em}
+.loops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.loop{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.loop .k{font-weight:800;font-size:22px;color:var(--brick)}
+.chain{display:flex;flex-wrap:wrap;gap:4px 6px;margin:8px 0;font-weight:500}
+.chain span:not(:last-child)::after{content:" →";color:var(--mute)}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;border:1px solid var(--rule)}
+.ladder div{background:var(--panel);padding:18px;border-right:1px solid var(--rule)}
+.ladder div:last-child{border-right:0}
+.ladder .n{font-size:14px;color:var(--brick);font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap;margin-bottom:-1px}
+.tabs button{border-color:var(--rule);background:var(--panel)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prompt{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.prompt .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+pre{background:var(--soft);border:1px solid var(--rule);padding:14px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;margin:0}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.weeks ol{margin:8px 0 0;padding-left:1.2em}.weeks li{margin:0 0 6px}
+.dark{background:light-dark(#111,#0e0d0c);color:#ece8e2}
+.dark p,.dark .small{color:#cfc8bf}.dark a{color:#ef6a4f}
+.dark pre{background:#1d1a18;border-color:#3a3531;color:#ece8e2}
+.dark button{color:#ece8e2;border-color:#ece8e2}.dark button:hover{background:#ece8e2;color:#111}
+footer{font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top scroll" aria-label="Sections">
+  <a href="#model">Model</a><a href="#offer">Offer</a><a href="#system">System map</a><a href="#bench">Agent bench</a><a href="#prompts">Prompts</a><a href="#timon">Governance</a><a href="#launch">90 days</a><a href="#risks">Legal risks</a><a href="#run">Run the code</a>
+</nav>
+
+<section class="band" id="model">
+  <div class="in hero">
+    <div>
+      <h1>A fractional C-suite for LatAm SMEs, with AI on the prep work and humans on every signature</h1>
+      <p class="lede">Owner-led companies across Mexico, Colombia, Brazil, the Dominican Republic and the Andes need CFO, COO and compliance judgement but cannot fund full-time executives. A small group of senior fractional executives, backed by AI agents that do the analysis, drafting and checklists, can serve more of them. Margins only hold if the AI work is cut sharply without removing human review.</p>
+      <div class="verdict">
+        <p><b>The constraint is executive hours, not demand.</b> The agency's economics turn on one number: senior hours per client per month. AI agents lower it; the governance review you add back raises it. Model both before you set a price.</p>
+      </div>
+      <p class="small">The calculator runs on sample assumptions, not market data. Replace every input with figures from your own discovery calls and pilot clients.</p>
+    </div>
+
+    <div class="panel calc" aria-labelledby="calc-h">
+      <h2 id="calc-h">Capacity and margin model</h2>
+      <div class="presets" role="group" aria-label="Presets">
+        <button type="button" data-p="solo">Solo partner</button>
+        <button type="button" data-p="bench" class="on">Small bench</button>
+        <button type="button" data-p="scaled">Scaled bench</button>
+      </div>
+      <div class="grid" id="inputs"></div>
+      <div class="bars" id="bars"></div>
+      <div class="kpis" id="kpis"></div>
+      <p class="small" style="margin-top:10px">Execs are paid a share of the retainer. AI cost covers model usage plus tools per client. All amounts are in USD/month.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="offer" style="background:var(--panel)">
+  <div class="in">
+    <h2>Sell outcomes in three steps, each one leading to the next</h2>
+    <p>LatAm owners buy trust before scope. A fixed-fee diagnostic lowers the risk of saying yes. The diagnostic produces the evidence for a retainer, and the retainer shows which automations are worth building.</p>
+    <div class="ladder">
+      <div><div class="n">Entry</div><h3>Diagnostic sprint, 2–3 weeks</h3><p>Cash, operations and compliance health check; Executive Brief with top 3 priorities and a 90-day roadmap.</p><p class="small">Agents: Chief of Staff, CFO, COO, Compliance. Fixed fee, paid upfront.</p></div>
+      <div><div class="n">Core</div><h3>Fractional retainer, 6–12 months</h3><p>A named CFO/COO/CMO who attends leadership meetings, owns KPIs and runs the monthly cadence.</p><p class="small">Agents prepare packs, SOPs, dashboards and drafts; the executive decides and presents.</p></div>
+      <div><div class="n">Expansion</div><h3>AI operations build</h3><p>Install the automations the retainer surfaced: quoting, collections, e-invoicing reconciliation, WhatsApp intake.</p><p class="small">Agents: CTO and COO. A project fee, then a support plan.</p></div>
+    </div>
+
+    <h2 style="margin-top:40px">Who needs what</h2>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Client pain</th><th>Fractional role</th><th>AI agent prepares</th><th>Human decides</th></tr></thead>
+      <tbody>
+        <tr><td>Profitable on paper, always short of cash</td><td><b>CFO</b></td><td>13-week cash flow, margin by product, DSO/DPO analysis</td><td>Collections policy, credit terms, financing route</td></tr>
+        <tr><td>The owner is the bottleneck for every decision</td><td><b>COO</b></td><td>Process maps, SOP drafts, RACI, KPI definitions</td><td>Which decisions are delegated, and to whom</td></tr>
+        <tr><td>Enterprise buyer demands ISO 9001 or a data-protection questionnaire</td><td><b>Compliance</b></td><td>Gap map, document-control register, policy drafts</td><td>Remediation order; a lawyer confirms the legal positions</td></tr>
+        <tr><td>Growth depends on the founder's network</td><td><b>CMO</b></td><td>ICP, offer messaging, WhatsApp/LinkedIn sequences in Spanish or Portuguese</td><td>Positioning, budget, brand voice</td></tr>
+        <tr><td>Spreadsheets and WhatsApp hold the business together</td><td><b>CTO / AI</b></td><td>Systems inventory, automation backlog, build-vs-buy notes</td><td>Tool selection, data access, who approves automations</td></tr>
+        <tr><td>Preparing to raise debt or sell</td><td><b>CFO + Compliance</b></td><td>Data room index, monthly close checklist, KPI pack</td><td>What is disclosed and represented</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="system">
+  <div class="in">
+    <h2>Two loops grow the agency and two limit it, so manage the limits</h2>
+    <p>Growth comes from reusable playbooks and referrals. It fails when executives take on too many clients or when a legal mistake costs trust. Put your effort where it strengthens the growth loops without weakening the limits.</p>
+    <div class="loops">
+      <div class="loop"><div class="k">R1 Reputation</div><div class="chain"><span>Measured client outcomes</span><span>Case studies</span><span>Referrals</span><span>Pipeline</span><span>More clients</span></div><p class="small">In LatAm, referrals between owners usually beat paid channels. Measure every engagement against a baseline so there is proof to share.</p></div>
+      <div class="loop"><div class="k">R2 Playbook</div><div class="chain"><span>Each engagement</span><span>Reusable SOPs, prompts, templates</span><span>Fewer hours per client</span><span>More capacity</span></div><p class="small">Store every approved deliverable as a template. This loop is what the calculator's "AI time saving" input stands for.</p></div>
+      <div class="loop"><div class="k">B1 Capacity</div><div class="chain"><span>Clients per executive</span><span>Attention per client</span><span>Quality</span><span>Churn</span></div><p class="small">Cap clients per executive. Do not let the AI time saving push an executive past what they can genuinely attend to.</p></div>
+      <div class="loop"><div class="k">B2 Liability</div><div class="chain"><span>Regulatory or legal error</span><span>Lost trust</span><span>Lost referrals</span></div><p class="small">The Timón gate and the ⚠️ [LEGAL REVIEW] tag exist to stop this loop, so treat them as essential, not overhead.</p></div>
+    </div>
+    <p style="margin-top:18px"><b>Leverage points, highest first:</b> the template library (R2), a clients-per-executive cap (B1), routing every legal item to an attorney (B2), and an outcome baseline taken at the start of every diagnostic (R1).</p>
+  </div>
+</section>
+
+<section class="band" id="bench" style="background:var(--panel)">
+  <div class="in">
+    <h2>Seven agents, one job each, least privilege</h2>
+    <p>The Chief of Staff agent reads the client brief, consults only the specialists it needs (in parallel), reconciles their trade-offs and writes the Executive Brief. Only the CFO and Growth agents can submit a price, and every price goes to a human.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Agent</th><th>Single job</th><th>Tools</th><th>Highest tier it can trigger</th></tr></thead>
+      <tbody id="bench-rows"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prompts">
+  <div class="in">
+    <h2>Copy the prompt template for each role</h2>
+    <p>Each template is a fill-in brief for that agent. Every one sets the output language, keeps facts and assumptions separate, and requires ⚠️ [LEGAL REVIEW] on anything regulatory.</p>
+    <div class="tabs scroll" role="tablist" id="tabs"></div>
+    <div class="prompt" role="tabpanel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="timon" style="background:var(--panel)">
+  <div class="in">
+    <h2>Timón™ governance: the model proposes, the gate decides</h2>
+    <p>An agent may raise an output's tier but never lower it. The gate scans each output itself: a ⚠️ [LEGAL REVIEW] tag raises it to Tier 3, and any monetary amount in client-facing text raises it to Tier 4. Every decision goes to an append-only audit log.</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Tier</th><th>Rule</th><th>Examples</th><th>Who signs</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tier">T1</span>Internal</td><td>Autonomous</td><td>Findings register, internal Executive Brief, SOP drafts, cash model</td><td>No one; logged</td></tr>
+        <tr><td><span class="tier">T2</span>Client-facing</td><td>Review before send</td><td>Client Executive Brief, board pack, client emails</td><td>Lead fractional executive</td></tr>
+        <tr><td><span class="tier">T3</span>Legal</td><td>Attorney gate</td><td>Data-protection positions, labor classification, contracts, tax filings</td><td>Licensed local counsel</td></tr>
+        <tr><td><span class="tier">T4</span>Money</td><td>Human approval only</td><td>Fees, proposals with prices, invoices, payment terms</td><td>Managing partner</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="launch">
+  <div class="in">
+    <h2>Launch in 90 days with two pilot clients before you scale</h2>
+    <div class="weeks">
+      <div class="loop"><h3>Weeks 1–4: prove the diagnostic</h3><ol><li>Pick one country and one or two industries where your bench has track record.</li><li>Recruit 2–3 fractional executives on a revenue share; get local advice on contractor agreements.</li><li>Run 15–20 discovery calls; record the language owners use for their pain.</li><li>Run the agent system on 2 pilot clients at a reduced diagnostic fee, with full human review.</li></ol></div>
+      <div class="loop"><h3>Weeks 5–8: measure the hours</h3><ol><li>Log senior hours per deliverable with and without the agents, so the calculator runs on real data.</li><li>Turn approved deliverables into templates (loop R2).</li><li>Engage a law firm in each country for Tier 3 reviews and agree its turnaround time.</li><li>Convert at least one pilot to a retainer; write the case study with the client's consent.</li></ol></div>
+      <div class="loop"><h3>Weeks 9–12: package and sell</h3><ol><li>Fix prices from the measured hours, approved through Tier 4.</li><li>Publish founder-led content in Spanish or Portuguese; activate referral asks.</li><li>Set the clients-per-executive cap and a weekly gate-queue review.</li><li>Add a second country only after margin holds for 2 consecutive months.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="risks" style="background:var(--panel)">
+  <div class="in">
+    <h2>Structural risks to clear with counsel before the first contract</h2>
+    <p class="small">These are issues to raise with qualified counsel in each jurisdiction, not legal advice. Every row is ⚠️ [LEGAL REVIEW].</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Risk</th><th>Why it matters</th><th>Question for counsel</th></tr></thead>
+      <tbody>
+        <tr><td><b>Executive classification</b></td><td>Fractional executives working in the client's hierarchy can look like employees under local labor law.</td><td>How should the contract, title and control be set up in this country?</td></tr>
+        <tr><td><b>Officer liability</b></td><td>A "fractional CFO" who signs statements or filings may take on legal responsibilities.</td><td>What must the executive never sign, and what does insurance cover?</td></tr>
+        <tr><td><b>Cross-border billing</b></td><td>Invoicing from one country into another raises withholding, VAT and e-invoicing questions.</td><td>Which entity bills, in which currency, with what withholding?</td></tr>
+        <tr><td><b>Client data and AI</b></td><td>Agents process client personal data with a model provider, often abroad, which data-protection laws regulate.</td><td>What consent, contract clauses and data minimisation are required for the transfer?</td></tr>
+        <tr><td><b>Advice boundary</b></td><td>Compliance gap maps can read as legal opinions.</td><td>What disclaimer and engagement-letter wording keeps the deliverables advisory?</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="run">
+  <div class="in">
+    <h2>Run the agent system</h2>
+    <p>The <code>agency/</code> package in this repository implements the bench above with the Claude API: a Chief of Staff orchestrator, six specialists, strict tool schemas, deterministic finance math, the Timón gate and an audit log. It runs on Claude Opus 5.5 with automatic refusal fallback.</p>
+    <div class="prompt" style="background:#1d1a18;border-color:#3a3531">
+      <div class="bar2"><span class="small">Terminal</span><button type="button" data-copy="cmds">Copy</button></div>
+<pre id="cmds">pip install -r requirements.txt
+ant auth login            # or export ANTHROPIC_API_KEY=...
+
+# Run a diagnostic on a fictional sample client
+python -m agency run examples/brief_mx_manufacturer.json
+
+# Review the Timón queue, then approve or decline
+python -m agency approvals mx-empaques-demo
+python -m agency approve mx-empaques-demo &lt;approval_id&gt;
+
+# Approve items live at the terminal instead
+python -m agency run examples/brief_co_services.json --interactive
+
+# Offline tests (no API calls)
+python -m pytest -q tests</pre>
+    </div>
+    <footer style="margin-top:28px"><p class="small"><a href="../steps/">← AI Agency Roadmap</a> · Country notes in the code were last reviewed 2026-12 and must be verified locally before use.</p></footer>
+  </div>
+</section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- calculator ---------- */
+const FIELDS = [
+  ['execs','Fractional executives',1,1,30],
+  ['hpw','Hours per week each',1,4,40],
+  ['h0','Senior hours per client per month, no AI',1,4,80],
+  ['save','AI time saving on those hours (%)',5,0,80],
+  ['rev','Governance review hours per client',0.5,0,20],
+  ['fee','Retainer per client (USD/month)',100,300,50000],
+  ['share','Executive payout (% of retainer)',5,0,90],
+  ['ai','AI and tools cost per client (USD/month)',10,0,5000],
+  ['ovh','Agency overhead (USD/month)',100,0,200000],
+  ['demand','Clients you can realistically win',1,1,500],
+];
+const PRESETS = {
+  solo:  {execs:1,hpw:30,h0:20,save:35,rev:3,fee:2500,share:0,ai:120,ovh:1200,demand:8},
+  bench: {execs:4,hpw:20,h0:22,save:35,rev:3,fee:3000,share:55,ai:150,ovh:4000,demand:20},
+  scaled:{execs:10,hpw:20,h0:22,save:40,rev:3,fee:3500,share:50,ai:180,ovh:12000,demand:60},
+};
+const KEY = 'latam-fractional-calc-v1';
+let state = {...PRESETS.bench};
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) state = {...state, ...s}; } catch (e) {}
+
+$('#inputs').innerHTML = FIELDS.map(([k,l,st,mn,mx]) =>
+  `<div><label for="in-${k}">${l}</label><input type="number" id="in-${k}" data-k="${k}" step="${st}" min="${mn}" max="${mx}" inputmode="decimal"></div>`).join('');
+
+const usd = n => (n < 0 ? '−' : '') + 'USD ' + Math.round(Math.abs(n)).toLocaleString('en-US');
+
+function model(s, withAI) {
+  const cap = s.execs * s.hpw * 52 / 12;
+  const h = withAI ? s.h0 * (1 - s.save / 100) + s.rev : s.h0;
+  const byCap = h > 0 ? Math.floor(cap / h) : 0;
+  const clients = Math.max(0, Math.min(byCap, s.demand));
+  const revenue = clients * s.fee;
+  const margin = revenue * (1 - s.share / 100) - (withAI ? clients * s.ai : 0) - s.ovh;
+  const used = clients * h;
+  return {cap, h, byCap, clients, revenue, margin, util: cap ? used / cap : 0};
+}
+
+function bar(title, a, b, fmt) {
+  const max = Math.max(Math.abs(a), Math.abs(b), 1);
+  const w = v => Math.max(2, Math.abs(v) / max * 100);
+  return `<div class="bar"><h4>${title}</h4>
+    <div class="row"><span>Without AI</span><div class="track"><div class="fill" style="width:${w(a)}%">${fmt(a)}</div></div></div>
+    <div class="row"><span>With agents</span><div class="track"><div class="fill ai" style="width:${w(b)}%">${fmt(b)}</div></div></div></div>`;
+}
+
+function render() {
+  for (const [k] of FIELDS) { const el = $('#in-' + k); if (document.activeElement !== el) el.value = state[k]; }
+  const a = model(state, false), b = model(state, true);
+  $('#bars').innerHTML =
+    bar('Clients served', a.clients, b.clients, v => v + ' clients') +
+    bar('Agency operating margin per month', a.margin, b.margin, usd);
+  const limit = b.byCap > state.demand ? 'Demand (win more clients)' : 'Executive hours';
+  $('#kpis').innerHTML = [
+    ['Senior hours per client', b.h.toFixed(1) + ' h', 'was ' + a.h + ' h', true],
+    ['Monthly revenue', usd(b.revenue), 'was ' + usd(a.revenue)],
+    ['Bench utilisation', Math.round(b.util * 100) + '%', Math.round(b.cap) + ' h available'],
+    ['Binding constraint', limit, b.byCap + ' clients by hours'],
+  ].map(([l, v, sub, hot]) => `<div class="${hot ? 'hot' : ''}"><span class="small">${l}</span><b>${esc(v)}</b><span class="small">${esc(sub)}</span></div>`).join('');
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+$('#inputs').addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const f = FIELDS.find(x => x[0] === k);
+  const v = parseFloat(e.target.value);
+  if (Number.isFinite(v)) { state[k] = Math.min(f[4], Math.max(f[3], v)); render(); }
+  for (const b of document.querySelectorAll('.presets button')) b.classList.remove('on');
+});
+for (const btn of document.querySelectorAll('.presets button')) {
+  btn.addEventListener('click', () => {
+    state = {...PRESETS[btn.dataset.p]};
+    for (const b of document.querySelectorAll('.presets button')) b.classList.toggle('on', b === btn);
+    render();
+  });
+}
+
+/* ---------- agent bench ---------- */
+const BENCH = [
+  ['Chief of Staff','Turn a client brief into an approvable Executive Brief','consult_specialist, get_country_profile, save_deliverable','T2 client brief'],
+  ['Fractional CFO','Cash, margin, runway and the 3 financial moves that matter now','compute_finance_metrics, record_finding, propose_pricing','T4 money'],
+  ['Fractional COO','Remove the operational bottleneck with SOPs and KPIs','record_finding, save_deliverable','T3 labor items'],
+  ['Fractional CMO','Most efficient path to qualified pipeline','record_finding, save_deliverable','T3 consent / data'],
+  ['Fractional CTO / AI','Smallest set of systems and automations that removes manual work','record_finding, save_deliverable','T3 data transfer'],
+  ['Compliance & Quality','ISO 9001-based gap map and remediation sequence','get_country_profile, record_finding','T3 legal'],
+  ['Growth & Offer','Turn the diagnosis into a 3-option engagement','propose_pricing, save_deliverable','T4 money'],
+];
+$('#bench-rows').innerHTML = BENCH.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td><code>${r[2]}</code></td><td>${r[3]}</td></tr>`).join('');
+
+/* ---------- prompts ---------- */
+const LANG = 'Language: [Spanish / Portuguese / English]\nCountry: [MX / CO / BR / DO / PE / CL / AR]';
+const RULES = 'Label every assumption. Do not invent statistics or benchmarks.\nFlag anything legal, tax or regulatory with ⚠️ [LEGAL REVIEW].';
+const PROMPTS = {
+  'Chief of Staff': `You are the Chief of Staff of a fractional executive agency serving a LatAm SME.
+${LANG}
+
+Client brief:
+- Company / industry / employees: [ ]
+- Situation in the owner's words: [ ]
+- Monthly revenue, COGS, opex, cash (currency): [ ]
+- Goals for the next 12 months: [ ]
+- Constraints: [ ]
+
+Task: decide which fractional roles (CFO, COO, CMO, CTO, Compliance, Growth) this client needs, and why.
+Then write an Executive Brief:
+1. Situation (5 lines)
+2. Top 3 priorities: owner role, first 30-day action, success metric
+3. 90-day roadmap (weeks 1-4, 5-8, 9-12)
+4. Risks and open questions
+5. Items that need human approval before anything goes to the client
+${RULES}`,
+  'CFO': `Act as a fractional CFO for a LatAm SME.
+${LANG}
+
+Monthly figures (currency): revenue [ ], COGS [ ], opex [ ], cash on hand [ ]
+Receivables days [ ], payables days [ ], largest customer share of revenue [ %]
+Debt / credit lines: [ ]
+
+Deliver:
+1. Gross margin, monthly burn and runway (show the calculation)
+2. A 13-week cash-flow outline with the 3 biggest swing items
+3. The 3 financial moves that matter most now, ranked by cash impact
+4. What a lender would ask for, and what is missing today
+Do not suggest tax positions. ${RULES}`,
+  'COO': `Act as a fractional COO.
+${LANG}
+
+Process to fix: [e.g. quoting, order-to-cash, onboarding]
+How it works today (steps, people, tools, time): [ ]
+Pain: [delays / errors / owner dependency]
+
+Deliver an ISO 9001-compatible SOP:
+Purpose · Scope · Roles (RACI) · Step-by-step procedure · Records kept · KPIs with target · Review cadence
+Then list the 3 decisions the owner should delegate, and to whom.
+Labor or contract changes: ⚠️ [LEGAL REVIEW]. ${RULES}`,
+  'CMO': `Act as a fractional CMO for a B2B company in Latin America.
+${LANG}
+
+Offer: [ ]  Ideal customer: [industry, size, buyer role]
+Current channels and results: [ ]  Monthly budget assumption: [ ]
+
+Deliver:
+1. One-sentence positioning in the client's language
+2. Channel plan ranked by cost per qualified lead (WhatsApp Business, LinkedIn, referrals, distributors, events)
+3. A 4-message outreach sequence in the client's language
+4. Funnel metrics to track weekly
+Consent and personal-data use: ⚠️ [LEGAL REVIEW]. ${RULES}`,
+  'CTO / AI': `Act as a fractional CTO / AI operations lead.
+${LANG}
+
+Systems in use: [ERP / accounting / CRM / spreadsheets / WhatsApp]
+Repetitive manual work (task, hours per week, people): [ ]
+E-invoicing setup: [ ]
+
+Deliver:
+1. Systems map and where data is re-typed
+2. Automation backlog ranked by hours saved ÷ effort
+3. For the top 2: the AI agent design (single job, inputs, outputs, named human approver)
+4. Security basics missing today
+Cross-border data transfer to AI providers: ⚠️ [LEGAL REVIEW]. ${RULES}`,
+  'Compliance': `Act as a fractional compliance and quality officer.
+${LANG}
+
+Trigger: [customer audit / ISO 9001 goal / data-protection questionnaire / lender]
+Current documents and controls: [ ]
+Data the company holds about people: [ ]
+
+Deliver:
+1. Gap map: requirement → current state → gap → severity → owner
+2. Remediation sequence in 30/60/90 days
+3. Document-control register to start this week
+4. Internal audit checklist (20 items, ISO 9001 clause references)
+You produce drafts and gap maps, not legal opinions. Every regulatory statement: ⚠️ [LEGAL REVIEW]. ${RULES}`,
+  'Growth': `Act as an offer architect for a fractional executive agency.
+${LANG}
+
+Diagnosis summary: [ ]
+Client's budget signals: [ ]
+
+Deliver a 3-option proposal (good / better / best):
+- Scope, deliverables, cadence, named roles
+- Success metrics and the baseline they are measured against
+- Renewal trigger
+Leave every price as [PRICE PENDING PARTNER APPROVAL]; fees are set by a human.
+Contract terms: ⚠️ [LEGAL REVIEW]. ${RULES}`,
+};
+const names = Object.keys(PROMPTS);
+let current = names[0];
+$('#tabs').innerHTML = names.map((n, i) => `<button type="button" role="tab" id="tab-${i}" aria-selected="${n === current}" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+function showPrompt() {
+  $('#panel').innerHTML = `<div class="bar2"><b>${esc(current)}</b><button type="button" data-copy="ptext">Copy</button></div><pre id="ptext">${esc(PROMPTS[current])}</pre>`;
+  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-selected', b.dataset.n === current);
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { current = b.dataset.n; showPrompt(); } });
+$('#tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const i = (names.indexOf(current) + (e.key === 'ArrowRight' ? 1 : names.length - 1)) % names.length;
+  current = names[i]; showPrompt(); $('#tab-' + i).focus();
+});
+
+/* ---------- copy ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const t = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+  catch (err) { b.textContent = 'Select and copy'; }
+  setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+});
+
+render();
+showPrompt();
+}
+</script>
+</body>
+</html>
